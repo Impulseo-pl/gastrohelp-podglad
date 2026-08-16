@@ -1,0 +1,1320 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   GastroHelp — arkusz stylów
+   Fundament wizualny opisany w /DESIGN.md. Zmiana wyglądu = zmiana TAM, nie tutaj.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Fonty (hostowane u siebie, latin + latin-ext) ──────────────────────
+   Nagłówki: Newsreader (zmienny 400–700). Tekst: Hanken Grotesk (zmienny 400–700).
+   Dwa pliki na krój: „latin" i „latin-ext". Przeglądarka pobiera TYLKO ten,
+   z którego realnie potrzebuje znaków — a polskie ą ć ę ł ń ó ś ź ż siedzą
+   w latin-ext, więc ten plik musi być. Bez tego zamiast ogonków lecą kwadraty.
+   ──────────────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Naglowek'; src: url('/fonty/naglowek.woff2') format('woff2');
+  font-weight: 400 700; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Naglowek'; src: url('/fonty/naglowek-ext.woff2') format('woff2');
+  font-weight: 400 700; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Tekst'; src: url('/fonty/tekst.woff2') format('woff2');
+  font-weight: 400 700; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Tekst'; src: url('/fonty/tekst-ext.woff2') format('woff2');
+  font-weight: 400 700; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ── 2. Tokeny ─────────────────────────────────────────────────────────── */
+:root {
+  /* ── PALETA — fundament „Cobalt Grid" (papier kreślarski), akcent zamieniony
+     na zieleń butelkową. Uzasadnienie odstępstwa w /DESIGN.md.
+     Wszystkie kontrasty policzone i podane przy kolorze. ─────────────────── */
+  --tlo:            #FFFFFF;   /* biel — 90% powierzchni, jak u firm certyfikujących */
+  --tlo-2:          #F5F6F8;   /* powierzchnia podniesiona: karty, panele */
+  --tlo-3:          #E9EBEF;   /* trzeci poziom: pasek, wyróżnione pole */
+  --plaszczyzna:    #FFFFFF;   /* kolumna czytania */
+
+  --tekst:          #23262F;   /* 15,11:1 na bieli — tekst ciągły */
+  --tekst-2:        #4A505C;   /*  8,10:1 — opisy, lead */
+  --tekst-3:        #555B68;   /*  6,81:1 — podpisy, meta, drobne */
+
+  --akcent:         #1A5540;   /*  8,69:1 na bieli (AAA) — zieleń butelkowa */
+  --akcent-ciemny:  #123B2D;   /* hover i wciśnięcie */
+  --akcent-jasny:   #E9F2ED;   /* delikatne tło pod akcentem — NIGDY tło sekcji */
+  --ciemna:         #123B2D;   /* biel 12,43:1 - tło jedynej ciemnej sekcji */
+  --akcent-jasny-mocny: #7FD8A8; /* 8,05:1 na ciemnej - akcent ikon i liczb */
+  --akcent-2:       #8A4A28;   /*  5,71:1 — miedź, drugi akcent, bardzo oszczędnie */
+
+  --kreska:         #DFE3E8;   /* linia włosowa 1 px — nigdy gruba, nigdy czarna */
+  --kreska-mocna:   #C4CAD2;
+
+  --uwaga:          #8A5A10;   /*  4,97:1 — bursztyn, bloki „termin" */
+  --uwaga-tlo:      #FCF4E4;
+  --blad:           #8E1F1F;   /*  7,46:1 — stłumiona czerwień, nie #FF0000 */
+  --dobrze:         #20603A;   /*  6,31:1 */
+
+  /* Typografia */
+  /* Public Sans - krój zaprojektowany dla administracji publicznej USA. Wybrany świadomie:
+     serif redakcyjny (Newsreader) czytał się jak magazyn, a strona ma brzmieć jak ktoś,
+     kto zna procedurę. Wzorzec: firmy certyfikujące (Intertek, Trustwell, Registrar Corp). */
+  --f-naglowek: 'Naglowek', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --f-tekst:    'Tekst', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --t-mikro:  0.8125rem;
+  --t-drobne: 0.9375rem;
+  --t-baza:   1.0625rem;
+  --t-lead:   clamp(1.125rem, 0.95rem + 0.7vw, 1.3125rem);
+  --t-h3:     clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+  --t-h2:     clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem);
+  --t-h1:     clamp(2.125rem, 1.55rem + 2.6vw, 3.5rem);
+  --t-mega:   clamp(2.375rem, 1.5rem + 3.2vw, 3.625rem);
+
+  --interlinia:      1.62;
+  --interlinia-nag:  1.14;
+  --miara:           64ch;      /* kolumna czytania: 60–66 znaków to zakres komfortu */
+
+  /* Odstępy — rytm 4px */
+  --o-1: 0.25rem;  --o-2: 0.5rem;   --o-3: 0.75rem;  --o-4: 1rem;
+  --o-5: 1.5rem;   --o-6: 2rem;     --o-7: 2.5rem;   --o-8: 3rem;
+  --o-9: 4rem;     --o-10: 5rem;    --o-11: 6.5rem;  --o-12: 8rem;
+
+  --sekcja-y: clamp(3.5rem, 2rem + 6vw, 7rem);
+
+  /* Kształt — OSTRY NARożnik WSZĘDZIE.
+     To język rysunku technicznego i dokumentu urzędowego, czyli dokładnie to,
+     czym GastroHelp się zajmuje. Zaokrąglenie jest dziś odruchem, więc jego brak
+     sam z siebie odróżnia stronę od szablonu. Wyjątek: tylko okrągłe kółka osi. */
+  --r-mala:  0;
+  --r-sred:  0;
+  --r-duza:  0;
+  --r-kolo:  999px;
+
+  --cien-1: 0 1px 2px rgba(35, 38, 47, .05);
+  --cien-2: 0 2px 8px rgba(35, 38, 47, .07), 0 1px 2px rgba(35, 38, 47, .04);
+  --cien-3: 0 14px 34px rgba(35, 38, 47, .11), 0 2px 6px rgba(35, 38, 47, .05);
+
+  /* Ruch */
+  --ruch-szybko: 220ms cubic-bezier(.16, .84, .44, 1);
+  --ruch-sred:   300ms cubic-bezier(.16, .84, .44, 1);
+  --ruch-wolno:  420ms cubic-bezier(.16, .84, .44, 1);
+  --img-zoom:    1.05;
+  --img-dur:     1.4s;
+  --img-ease:    cubic-bezier(.16, .84, .44, 1);
+
+  --obwoluta:       min(92%, 1200px);
+  --obwoluta-waska: min(92%, 760px);
+  --szczyt-h:       72px;
+}
+
+/* ── 3. Reset ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--szczyt-h) + 1.5rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+body {
+  background: var(--tlo);
+  color: var(--tekst);
+  font-family: var(--f-tekst);
+  font-size: var(--t-baza);
+  line-height: var(--interlinia);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img, picture, video, svg { display: block; max-width: 100%; height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; }
+
+:where(a) { color: var(--akcent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+:where(a):hover { color: var(--akcent-ciemny); }
+
+:focus-visible {
+  outline: 2px solid var(--akcent);
+  outline-offset: 3px;
+  border-radius: var(--r-mala);
+}
+
+::selection { background: var(--akcent-jasny); color: var(--akcent-ciemny); }
+
+.pomin {
+  position: absolute; left: -9999px; top: 0; z-index: 999;
+  background: var(--akcent); color: #fff; padding: var(--o-3) var(--o-5);
+  border-radius: 0 0 var(--r-sred) 0; text-decoration: none;
+}
+.pomin:focus { left: 0; color: #fff; }
+
+mark.brak {
+  background: #FFF0B3; color: #6B4E00; padding: 0 .3em;
+  border-bottom: 2px dotted #C89A00; font-style: normal; font-weight: 600;
+  border-radius: 2px;
+}
+
+/* ── 4. Typografia ─────────────────────────────────────────────────────── */
+h1, h2, h3, h4 {
+  font-family: var(--f-naglowek);
+  line-height: var(--interlinia-nag);
+  /* 700, nie 600: grotesk przy tej samej wadze co serif wygląda lżej i traci hierarchię */
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+h1 { font-size: var(--t-h1); letter-spacing: -0.025em; }
+h2 { font-size: var(--t-h2); letter-spacing: -0.02em; }
+h3 { font-size: var(--t-h3); }
+
+.nadtytul {
+  font-family: var(--f-tekst);
+  font-size: var(--t-mikro);
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--akcent);
+  margin-bottom: var(--o-3);
+  display: flex; align-items: center; gap: var(--o-3);
+}
+.nadtytul::before {
+  content: ''; width: 28px; height: 2px; background: var(--akcent); flex: none;
+}
+
+.lead {
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  color: var(--tekst-2);
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+.drobne { font-size: var(--t-drobne); color: var(--tekst-3); }
+
+/* ── 5. Układ ──────────────────────────────────────────────────────────── */
+.obwoluta { width: var(--obwoluta); margin-inline: auto; }
+.obwoluta.waska { width: var(--obwoluta-waska); }
+
+.sekcja-glowa { max-width: 62ch; margin-bottom: var(--o-8); }
+.sekcja-glowa-rzad {
+  max-width: none; display: flex; align-items: flex-end;
+  justify-content: space-between; gap: var(--o-6); flex-wrap: wrap;
+}
+.sekcja-wstep { color: var(--tekst-2); margin-top: var(--o-4); max-width: 58ch; text-wrap: pretty; }
+
+/* Sekcje pojawiające się przy przewijaniu.
+   ⚠️ Chowamy je TYLKO gdy JavaScript naprawdę działa (klasa .js dodana inline w <head>).
+   Bez tego warunku strona bez JS pokazywała pustą stronę główną - a roboty AI
+   (GPTBot, PerplexityBot) często nie wykonują skryptów, więc zobaczyłyby dziewięć
+   niewidocznych sekcji zamiast treści. Przy wyłączonym ruchu też nie chowamy. */
+.js [data-odslon] {
+  opacity: 0; transform: translateY(14px);
+  transition: opacity var(--ruch-wolno), transform var(--ruch-wolno);
+}
+.js [data-odslon].widoczne { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-odslon] { opacity: 1; transform: none; }
+}
+
+/* ── 6. Nagłówek strony ────────────────────────────────────────────────── */
+.szczyt {
+  position: sticky; top: 0; z-index: 60;
+  background: color-mix(in srgb, var(--tlo) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--ruch-sred), background var(--ruch-sred);
+}
+.szczyt.przewiniety { border-bottom-color: var(--kreska); background: color-mix(in srgb, var(--tlo) 96%, transparent); }
+
+.szczyt-rzad {
+  display: flex; align-items: center; gap: var(--o-5);
+  min-height: var(--szczyt-h);
+}
+
+.logo {
+  display: inline-flex; align-items: center; gap: var(--o-3);
+  color: var(--tekst); text-decoration: none; flex: none;
+}
+.logo-znak { color: var(--akcent); }
+.logo-tekst {
+  font-family: var(--f-naglowek); font-size: 1.3125rem; font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.logo-tekst b { font-weight: 700; color: var(--akcent); }
+
+.nawigacja { margin-left: auto; display: flex; align-items: center; gap: var(--o-6); flex: none; }
+.szczyt-cta { flex: none; }
+.nawigacja > ul { display: flex; gap: var(--o-5); list-style: none; padding: 0; margin: 0; }
+/* ⚠️ :not(.btn) jest tu konieczne. „.nawigacja a" ma wyższą specyficzność
+   niż „.btn-glowny", więc bez tego wyjątku przycisk CTA w nagłówku dostawał
+   szary tekst na zielonym tle — kontrast 1,07:1, czyli napis praktycznie
+   niewidoczny. Wyszło dopiero z pomiaru kolorów, nie z oglądania zrzutu. */
+.nawigacja a:not(.btn) {
+  color: var(--tekst-2); text-decoration: none; font-size: var(--t-drobne);
+  font-weight: 500; padding: var(--o-2) 0; position: relative;
+  transition: color var(--ruch-szybko);
+}
+.nawigacja a:not(.btn):hover, .nawigacja a:not(.btn)[aria-current="page"] { color: var(--tekst); }
+.nawigacja a:not(.btn)[aria-current="page"]::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 2px; background: var(--akcent); border-radius: 2px;
+}
+
+.ma-podmenu { position: relative; }
+.podmenu {
+  /* ⚠️ calc(-1 * var()), nie -var(). Minusa nie da się przykleić do var() - przeglądarka
+     odrzuca wtedy CAŁĄ deklarację left i podmenu ustawia się o 16 px za daleko w prawo. */
+  position: absolute; top: 100%; left: calc(-1 * var(--o-4)); min-width: 264px;
+  background: var(--plaszczyzna); border: 1px solid var(--kreska);
+  border-radius: var(--r-sred); box-shadow: var(--cien-3);
+  padding: var(--o-2); list-style: none; margin: var(--o-2) 0 0;
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity var(--ruch-szybko), transform var(--ruch-szybko), visibility var(--ruch-szybko);
+}
+.ma-podmenu:hover .podmenu, .ma-podmenu:focus-within .podmenu {
+  opacity: 1; visibility: visible; transform: none;
+}
+.podmenu a {
+  display: block; padding: var(--o-3) var(--o-4); border-radius: var(--r-mala);
+  color: var(--tekst-2);
+}
+.podmenu a:hover { background: var(--tlo-2); color: var(--tekst); }
+.podmenu a::after { display: none; }
+
+.menu-przycisk {
+  display: none; margin-left: auto; width: 44px; height: 44px;
+  flex-direction: column; justify-content: center; gap: 5px; cursor: pointer;
+  padding: 0 10px;
+}
+.menu-przycisk span {
+  display: block; height: 2px; background: var(--tekst); border-radius: 2px;
+  transition: transform var(--ruch-sred), opacity var(--ruch-szybko);
+}
+
+/* ── 7. Przyciski ──────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--o-2);
+  padding: 0.8125rem 1.5rem; border-radius: var(--r-sred);
+  font-size: var(--t-drobne); font-weight: 600; line-height: 1.2;
+  text-decoration: none; cursor: pointer; text-align: center;
+  transition: background var(--ruch-szybko), color var(--ruch-szybko),
+              border-color var(--ruch-szybko), transform var(--ruch-szybko),
+              box-shadow var(--ruch-szybko);
+  border: 1px solid transparent;
+  white-space: nowrap;   /* inaczej flex ściska przycisk i ucina napis */
+}
+/* Wszystkie przyciski reagują TAK SAMO: ten sam ruch, to samo tempo, ta sama krzywa.
+   Różni je tylko kolor. Dwie różne reakcje na jednej stronie czytają się jak niedoróbka. */
+.btn-glowny { background: var(--akcent); color: #fff; box-shadow: var(--cien-1); }
+.btn-glowny:hover {
+  background: var(--akcent-ciemny); border-color: var(--akcent-ciemny); color: #fff;
+  transform: translateY(-1px); box-shadow: var(--cien-2);
+}
+.btn-obwodka { border-color: var(--kreska-mocna); color: var(--tekst); background: transparent; box-shadow: var(--cien-1); }
+.btn-obwodka:hover {
+  border-color: var(--akcent); color: var(--akcent); background: var(--akcent-jasny);
+  transform: translateY(-1px); box-shadow: var(--cien-2);
+}
+.btn-cichy { color: var(--tekst-2); padding-inline: var(--o-2); box-shadow: none; }
+.btn-cichy:hover { color: var(--akcent); border-color: transparent; transform: translateY(-1px); box-shadow: none; }
+.btn-duzy { padding: 1rem 1.875rem; font-size: var(--t-baza); }
+.btn-maly { padding: 0.5625rem 1rem; font-size: var(--t-mikro); }
+.btn:disabled { opacity: .6; cursor: default; transform: none; }
+
+.link-dalej {
+  font-weight: 600; font-size: var(--t-drobne); text-decoration: none;
+  display: inline-flex; align-items: center; gap: var(--o-2); white-space: nowrap;
+}
+.link-dalej span { transition: transform var(--ruch-szybko); }
+.link-dalej:hover span { transform: translateX(4px); }
+
+/* ── 8. Hero ───────────────────────────────────────────────────────────── */
+.hero { padding: clamp(2.5rem, 1.5rem + 4vw, 5rem) 0 clamp(2.5rem, 1.5rem + 3vw, 4rem); }
+.hero-rzad {
+  display: grid; grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: center;
+}
+.hero h1 { font-size: var(--t-mega); margin-bottom: var(--o-5); }
+.hero h1 em { font-style: normal; color: var(--akcent); }
+.hero .lead { margin-bottom: var(--o-7); }
+.hero-akcje { display: flex; gap: var(--o-3); flex-wrap: wrap; }
+.hero-drobne { margin-top: var(--o-4); font-size: var(--t-drobne); color: var(--tekst-3); }
+
+.hero-obraz { position: relative; }
+.hero-kadr {
+  position: relative; border-radius: var(--r-duza); overflow: hidden;
+  box-shadow: var(--cien-3); background: var(--tlo-3);
+}
+.hero-obraz img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+
+/* Zdjęcie w hero zostaje czyste - bez przyciemnienia i bez rysunku technicznego.
+   Rysunek CAD na jasnym, płaskim wnętrzu dawał szarą plamę i czytał się jak coś
+   dla inżyniera, a hero ma być zrozumiałe dla kogoś, kto pierwszy raz otwiera lokal.
+   Motyw rysunku technicznego zostaje tam, gdzie ma sens: w sekcji „Co dostajesz". */
+
+@keyframes pojaw { to { opacity: 1; } }
+.hero-plakietka {
+  position: absolute; left: calc(-1 * var(--o-5)); bottom: var(--o-7);
+  background: var(--plaszczyzna); border: 1px solid var(--kreska);
+  border-radius: var(--r-duza); padding: var(--o-5) var(--o-6);
+  box-shadow: var(--cien-3); max-width: 220px;
+}
+.hp-liczba {
+  font-family: var(--f-naglowek); font-size: 2.25rem; font-weight: 700;
+  color: var(--akcent); line-height: 1;
+}
+.hp-opis { font-size: var(--t-drobne); color: var(--tekst-2); margin-top: var(--o-2); }
+
+/* ── 9. Pasek haseł (obok siebie, wyśrodkowane, kreska w akcencie) ─────── */
+.pasek-hasel {
+  background: var(--tlo-2); border-block: 1px solid var(--kreska);
+  padding: var(--o-7) 0;
+}
+.pasek-hasel .obwoluta { width: min(96%, 1440px); }
+.pasek-hasel dl {
+  display: grid; grid-template-columns: repeat(5, 1fr); margin: 0;
+  align-items: stretch;
+}
+.hp-ikona { display: flex; justify-content: center; margin-bottom: var(--o-4); }
+.hp-ikona svg { width: 52px; height: 52px; }
+.mi-l { fill: none; stroke: var(--tekst); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.mi-c { fill: none; stroke: var(--kreska-mocna); stroke-width: 2.4; stroke-linecap: round; }
+.mi-a { fill: none; stroke: var(--akcent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+.hp-poz {
+  padding-inline: clamp(0.75rem, 1.5vw, 1.75rem);
+  text-align: center;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: var(--o-2);
+  border-left: 1px solid var(--akcent);
+}
+.hp-poz:first-child { border-left: 0; }
+.hp-poz .k {
+  font-family: var(--f-naglowek); font-size: 1.0625rem; font-weight: 700;
+  color: var(--tekst); line-height: 1.25;
+}
+.hp-poz .v { font-size: var(--t-drobne); color: var(--tekst-2); margin: 0; line-height: 1.45; }
+
+/* ── 10. Sekcja problemu ───────────────────────────────────────────────── */
+.problem { padding: var(--sekcja-y) 0; }
+/* ⛔ NIGDY trzy równe kolumny - DESIGN.md nazywa to najcenniejszą regułą tego systemu.
+   auto-fit przy 1440 px dawał dokładnie 3x373 px. Dwie kolumny o różnej szerokości
+   czytają się jak układ zaprojektowany, a nie jak siatka wygenerowana. */
+.bolaczki {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: 1.15fr 1fr;
+  gap: var(--o-4) var(--o-7);
+}
+.bolaczki li {
+  display: flex; gap: var(--o-4); align-items: flex-start;
+  padding: var(--o-4) 0; border-top: 1px solid var(--kreska);
+  color: var(--tekst-2); line-height: 1.5;
+}
+.bolaczka-znak {
+  flex: none; width: 22px; height: 22px; border-radius: var(--r-kolo);
+  border: 1.5px solid var(--akcent-2); position: relative; margin-top: 3px;
+}
+.bolaczka-znak::before, .bolaczka-znak::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 1.5px;
+  background: var(--akcent-2); border-radius: 2px;
+}
+.bolaczka-znak::before { transform: translate(-50%, -50%) rotate(45deg); }
+.bolaczka-znak::after  { transform: translate(-50%, -50%) rotate(-45deg); }
+
+.puenta {
+  margin-top: var(--o-8); font-family: var(--f-naglowek);
+  font-size: var(--t-h3); line-height: 1.4; max-width: 46ch;
+  padding-left: var(--o-5); border-left: 3px solid var(--akcent);
+  text-wrap: pretty;
+}
+
+/* ── 11. Karty ─────────────────────────────────────────────────────────── */
+.karty {
+  display: grid; gap: var(--o-5);
+  /* Domyślna siatka - bez niej „.karty" bez modyfikatora układało wszystko
+     w jedną kolumnę (tak wyglądała sekcja „Zobacz też" na stronach usług). */
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+}
+
+/* Usługi: pierwsza (flagowa) na całą szerokość, reszta parami.
+   Powód praktyczny: przy siedmiu usługach siatka 3-kolumnowa zostawia sierotę
+   w ostatnim rzędzie, a 1 + 6 daje trzy pełne rzędy.
+   Powód drugi: DESIGN.md zabrania układu z trzech równych kolumn, a wyróżnienie
+   pierwszej karty daje hierarchię, której równa siatka nie ma. */
+.karty-uslugi { grid-template-columns: repeat(2, 1fr); }
+.karty-uslugi > :first-child { grid-column: 1 / -1; }
+.karty-uslugi > :first-child { display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: stretch; }
+.karty-uslugi > :first-child .karta-foto { height: 100%; }
+.karty-uslugi > :first-child .karta-foto img { height: 100%; aspect-ratio: auto; min-height: 260px; }
+.karty-uslugi > :first-child .karta-tresc { display: flex; flex-direction: column; justify-content: center; padding: var(--o-8); }
+.karty-uslugi > :first-child h3 { font-size: var(--t-h2); }
+.karty-uslugi > :first-child p { font-size: var(--t-baza); max-width: 46ch; }
+
+@media (max-width: 860px) {
+  .karty-uslugi { grid-template-columns: 1fr; }
+  .karty-uslugi > :first-child { grid-template-columns: 1fr; }
+  .karty-uslugi > :first-child .karta-foto img { aspect-ratio: 3 / 2; min-height: 0; }
+  .karty-uslugi > :first-child .karta-tresc { padding: var(--o-6); }
+}
+/* ⚠️ auto-FILL, nie auto-fit. Cztery z siedmiu klastrów na /blog/ mają po jednym artykule,
+   a auto-fit rozciągnąłby taką pojedynczą kartę na całą szerokość - obok klastra z dwiema
+   kartami wyglądało to jak błąd układu. auto-fill zostawia puste ścieżki i karta ma
+   tę samą szerokość wszędzie. */
+.karty-artykuly { grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); }
+.karty-proste   { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+.karta {
+  position: relative; display: block; text-decoration: none; color: inherit;
+  background: var(--plaszczyzna); border: 1px solid var(--kreska);
+  border-radius: var(--r-duza); padding: var(--o-6);
+  transition: border-color var(--ruch-sred), box-shadow var(--ruch-sred), transform var(--ruch-sred);
+}
+a.karta:hover {
+  border-color: color-mix(in srgb, var(--akcent) 35%, var(--kreska));
+  box-shadow: var(--cien-3); transform: translateY(-3px);
+}
+.karta h3 { margin-bottom: var(--o-3); }
+.karta p { color: var(--tekst-2); font-size: var(--t-drobne); line-height: 1.55; }
+
+.karta-nr {
+  font-family: var(--f-naglowek); font-size: var(--t-drobne); font-weight: 700;
+  color: var(--akcent); letter-spacing: .04em; display: block; margin-bottom: var(--o-4);
+}
+
+/* karta usługi ze zdjęciem — zdjęcie na całą szerokość, treść pod spodem */
+.karta-usluga { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+.karta-foto { display: block; overflow: hidden; background: var(--tlo-3); }
+.karta-foto img {
+  width: 100%; aspect-ratio: 3 / 2; object-fit: cover;
+  transition: transform var(--img-dur) var(--img-ease), filter var(--img-dur) var(--img-ease);
+}
+a.karta-usluga:hover .karta-foto img { transform: scale(var(--img-zoom)); filter: brightness(1.04); }
+.karta-tresc { display: block; padding: var(--o-6); flex: 1; }
+.karta-tresc .karta-nr { margin-bottom: var(--o-3); }
+.karta-strzalka {
+  display: inline-block; margin-top: var(--o-5); color: var(--akcent);
+  /* to samo tempo co strzałka w .link-dalej - dwie strzałki na jednej stronie
+     nie mogą reagować w różnym rytmie */
+  font-size: 1.125rem; transition: transform var(--ruch-szybko);
+}
+a.karta:hover .karta-strzalka { transform: translateX(5px); }
+
+.karta-etykieta {
+  display: inline-block; font-size: var(--t-mikro); font-weight: 600;
+  color: var(--akcent); background: var(--akcent-jasny);
+  /* 0 px, nie pigułka - DESIGN.md dopuszcza zaokrąglenie wyłącznie na kółkach osi procesu */
+  padding: var(--o-1) var(--o-3); border-radius: 0; margin-bottom: var(--o-4);
+}
+.karta-czas {
+  display: block; margin-top: var(--o-4); font-size: var(--t-mikro); color: var(--tekst-3);
+}
+.karta-cicha { background: transparent; border-color: transparent; border-top: 2px solid var(--akcent); border-radius: 0; padding: var(--o-5) 0 0; }
+
+/* ── 12. Usługi / wiedza / dla kogo ────────────────────────────────────── */
+.uslugi-sekcja { padding: var(--sekcja-y) 0; background: var(--tlo-2); border-block: 1px solid var(--kreska); }
+
+/* Sekcja tuż pod paskiem haseł dostaje mniejszy odstęp górny.
+   Pomiar pokazał, że przy pełnym odstępie pierwsze zdjęcie schodziło poniżej
+   krawędzi okna i po zjechaniu z hero widać było sam tekst. */
+.pasek-hasel + .uslugi-sekcja { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); }
+.pasek-hasel + .uslugi-sekcja .sekcja-glowa { margin-bottom: var(--o-6); }
+.dla-kogo      { padding: var(--sekcja-y) 0; }
+.wiedza        { padding: var(--sekcja-y) 0; background: var(--tlo-2); border-block: 1px solid var(--kreska); }
+
+/* ── 12b. Artefakty — co klient realnie dostaje do ręki ────────────────────
+   Usługa jest niematerialna, więc pokazujemy jej WYNIK. Rysunek techniczny
+   zamiast stockowego zdjęcia: nie udaje realizacji, której nie mieliśmy. */
+.artefakty { padding: var(--sekcja-y) 0; }
+/* Kolumny wypisane wprost, bo pusta komórka w TEJ siatce jest widoczna: tłem jest
+   --kreska, więc dziura po niepełnym rzędzie rysuje się jako lity szary prostokąt.
+   Dwie kolumny, nie cztery: przy czterech opis artefaktu łamał się co trzy słowa. */
+.artefakty-siatka {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 1px; background: var(--kreska); border: 1px solid var(--kreska);
+}
+.artefakt {
+  background: var(--tlo); padding: var(--o-6);
+  display: flex; flex-direction: column; gap: var(--o-5);
+  transition: background var(--ruch-sred);
+}
+.artefakt:hover { background: var(--tlo-2); }
+/* Ikony DUŻE i grube. Cienka kreska 1,6-2 px przy 84 px wysokości ginęła na ekranie -
+   wzorzec z fooddocs.com: ikona ma być czytelna z dwóch metrów, z jednym elementem
+   w kolorze akcentu, który prowadzi wzrok. */
+.artefakt-rys { display: flex; justify-content: center; padding: var(--o-4) 0 var(--o-2); }
+.rys { width: 116px; height: 145px; overflow: visible; }
+.rys-l { fill: none; stroke: var(--tekst); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; }
+.rys-c { fill: none; stroke: var(--kreska-mocna); stroke-width: 3; stroke-linecap: round; }
+.rys-p { fill: none; stroke: var(--tekst-3); stroke-width: 2.6; stroke-linejoin: round; }
+.rys-a { fill: none; stroke: var(--akcent); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.artefakt h3 { font-size: 1.1875rem; margin-bottom: var(--o-3); }
+.artefakt p { color: var(--tekst-2); font-size: var(--t-drobne); line-height: 1.55; }
+.artefakt-kiedy {
+  margin-top: var(--o-3) !important; font-size: var(--t-mikro); color: var(--akcent);
+  font-weight: 600; letter-spacing: .02em;
+}
+
+/* ── 12a1. Skrót procesu — trzy kroki z ikonami zamiast sześciu z tekstem ───── */
+.skrot { padding: var(--sekcja-y) 0; }
+/* ⚠️ margin-inline: auto na SAMEJ sekcji-glowie, nie tylko na h2 - .sekcja-glowa ma
+   max-width: 62ch, więc bez tego cały blok stoi przy lewej krawędzi, a tekst centruje
+   się wewnątrz tych 62 znaków (nagłówek wyglądał jak przesunięty w lewo). */
+.sekcja-glowa-srodek { text-align: center; margin-inline: auto; }
+.sekcja-glowa-srodek h2 { margin-inline: auto; max-width: 24ch; }
+.sekcja-glowa-srodek .nadtytul { justify-content: center; }
+.skrot-kroki {
+  list-style: none; padding: 0; margin: var(--o-9) 0 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--o-7);
+}
+.skrot-krok { text-align: center; }
+.skrot-ikona { display: flex; justify-content: center; margin-bottom: var(--o-4); }
+.ik-ciemna .ik-l { stroke: var(--tekst); }
+.ik-ciemna .ik-c { stroke: var(--kreska-mocna); }
+.skrot-nr {
+  display: block; font-family: var(--f-naglowek); font-size: var(--t-drobne);
+  font-weight: 700; color: var(--akcent); letter-spacing: .08em; margin-bottom: var(--o-2);
+}
+.skrot-krok h3 { font-size: var(--t-h3); margin-bottom: var(--o-3); }
+.skrot-krok p { color: var(--tekst-2); max-width: 32ch; margin-inline: auto; line-height: 1.55; }
+.skrot-link { text-align: center; margin-top: var(--o-8); }
+
+/* ── 12a4. Kafle-drzwi do treści, które zeszły na podstrony ─────────────────── */
+.pomoce { background: var(--tlo-2); border-block: 1px solid var(--kreska); padding: var(--sekcja-y) 0; }
+/* Cztery kafle = cztery kolumny. Przy trzech zostawała sierota w drugim rzędzie
+   (zakaz K. z 04.08: żadnych pustych pól po niepełnym wierszu). */
+.pomoce-siatka { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--o-4); margin-top: var(--o-7); }
+.pomoc {
+  display: block; background: var(--tlo); padding: var(--o-6);
+  border: 1px solid var(--kreska); text-decoration: none;
+  transition: border-color var(--ruch-szybko), transform var(--ruch-szybko), box-shadow var(--ruch-szybko);
+}
+.pomoc:hover { border-color: var(--akcent); transform: translateY(-3px); box-shadow: var(--cien-2); }
+.pomoc-ikona svg { width: 48px; height: 48px; }
+.pomoc-ikona .ik-l { fill: none; stroke: var(--kreska-mocna); stroke-width: 3; }
+.pomoc-ikona .ik-a { fill: none; stroke: var(--akcent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.pomoc h3 { font-size: 1.125rem; margin: var(--o-4) 0 var(--o-2); color: var(--tekst); }
+.pomoc p { color: var(--tekst-2); font-size: var(--t-drobne); line-height: 1.5; }
+
+/* ── 12a3. Porównanie „sam vs ze mną" — druga i ostatnia kolorowa sekcja ────── */
+.porownanie { background: var(--tlo-2); border-block: 1px solid var(--kreska); padding: var(--sekcja-y) 0; }
+.porownanie-para { display: grid; grid-template-columns: 1fr 1.08fr; gap: var(--o-7); align-items: start; }
+.por-kol { background: var(--tlo); padding: var(--o-7) var(--o-6); border-top: 4px solid; }
+.por-zle { border-top-color: var(--blad); }
+.por-ok  { border-top-color: var(--akcent); }
+.por-kol h3 { font-size: var(--t-h3); margin-bottom: var(--o-5); }
+.por-zle h3 { color: var(--tekst-2); }
+.por-ok h3  { color: var(--akcent); }
+.por-kol ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--o-4); }
+.por-kol li { display: grid; grid-template-columns: 24px 1fr; gap: var(--o-3); align-items: start; }
+.por-kol li svg { margin-top: 2px; flex: none; }
+.por-zle li svg { color: var(--blad); }
+.por-ok li svg  { color: var(--akcent); }
+.por-kol li span { line-height: 1.55; text-wrap: pretty; }
+.por-zle li span { color: var(--tekst-2); }
+
+/* ── 12a2. Korzyści na ciemnym tle — jedyna kolorowa płaszczyzna na stronie ───
+   Wzorzec: fooddocs.com. Trzy duże ikony liniowe, białe z jednym zielonym akcentem.
+   Ustalenie K. 16.08.2026: wolno DWIE kolorowe sekcje w całym dokumencie (ta i tabela
+   porównawcza), reszta zostaje biała - inaczej strona zamienia się w plakat. */
+.korzysci {
+  background: var(--ciemna); color: #fff;
+  padding: var(--sekcja-y) 0;
+}
+.korzysci-tytul {
+  color: #fff; text-align: center; max-width: 22ch;
+  margin: 0 auto var(--o-9); text-wrap: balance;
+}
+.korzysci-siatka {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: var(--o-8) var(--o-7);
+}
+.korzysc { text-align: center; }
+.korzysc-ikona { display: flex; justify-content: center; margin-bottom: var(--o-5); }
+.ik { width: 108px; height: 108px; overflow: visible; }
+.ik-l { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; }
+.ik-c { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 3; stroke-linecap: round; }
+.ik-a { fill: none; stroke: var(--akcent-jasny-mocny); stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; }
+.korzysc h3 { color: #fff; font-size: var(--t-h3); margin-bottom: var(--o-2); }
+.korzysc-pod {
+  color: var(--akcent-jasny-mocny); font-weight: 700; font-size: var(--t-drobne);
+  margin-bottom: var(--o-3);
+}
+.korzysc-opis { color: rgba(255,255,255,.86); max-width: 34ch; margin-inline: auto; line-height: 1.6; }
+
+/* ── 12b2. Mity — prostowanie tego, co krąży po branży ─────────────────────
+   Najtańszy dowód kompetencji, jaki mamy: pokazujemy, że znamy przepis lepiej
+   niż strony, które go przepisują od siebie nawzajem. */
+.mity { padding: var(--sekcja-y) 0; }
+.mity-lista { list-style: none; padding: 0; margin: 0; }
+.mit { padding: var(--o-7) 0; border-top: 1px solid var(--kreska); }
+.mit-nr {
+  display: block; margin-bottom: var(--o-4);
+  font-family: var(--f-naglowek); font-size: 1.5rem; font-weight: 700;
+  color: var(--tekst-3); line-height: 1;
+}
+
+/* Mit obok sprostowania. Zestawienie widać jednym spojrzeniem - czytelnik nie musi
+   przeczytać dwóch akapitów, żeby zrozumieć, na czym polega różnica. */
+.mit-para { display: grid; grid-template-columns: 1fr 1.15fr; gap: var(--o-6); align-items: start; }
+.mit-kol { padding: var(--o-5) var(--o-6); }
+.mit-kol-zle { background: var(--tlo-2); border-top: 3px solid var(--blad); }
+.mit-kol-ok  { background: var(--akcent-jasny); border-top: 3px solid var(--akcent); }
+.mit-etykieta {
+  display: flex; align-items: center; gap: var(--o-2);
+  font-family: var(--f-tekst); font-size: var(--t-mikro); font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; margin-bottom: var(--o-3);
+}
+.mit-kol-zle .mit-etykieta { color: var(--blad); }
+.mit-kol-ok  .mit-etykieta { color: var(--akcent); }
+.mit-etykieta svg { flex: none; }
+.mit-tekst { margin: 0; text-wrap: pretty; }
+.mit-kol-zle .mit-tekst { color: var(--tekst-2); }
+.mit-kol-ok  .mit-tekst { color: var(--tekst); }
+
+/* Podstawa prawna zwinięta: treść zostaje na stronie (wyszukiwarka ją czyta),
+   ale nie zabiera kadru komuś, kto chce tylko wiedzieć, jak jest naprawdę. */
+.mit-zrodlo { margin-top: var(--o-4); }
+.mit-zrodlo summary {
+  cursor: pointer; display: inline-flex; align-items: center; gap: var(--o-2);
+  font-size: var(--t-drobne); font-weight: 600; color: var(--akcent);
+  padding: var(--o-2) 0; list-style: none;
+}
+.mit-zrodlo summary::-webkit-details-marker { display: none; }
+.mit-zrodlo summary::before {
+  content: '+'; display: inline-grid; place-items: center;
+  width: 1.25rem; height: 1.25rem; border: 1px solid var(--akcent);
+  font-size: 0.875rem; line-height: 1;
+}
+.mit-zrodlo[open] summary::before { content: '\2212'; }
+.mit-zrodlo p {
+  font-size: var(--t-mikro); color: var(--tekst-3); margin: var(--o-2) 0 0;
+  border-left: 2px solid var(--kreska); padding-left: var(--o-4); max-width: 80ch;
+}
+.mity-puenta {
+  margin-top: var(--o-7); padding-left: var(--o-5);
+  border-left: 3px solid var(--akcent);
+  font-family: var(--f-naglowek); font-size: var(--t-h3); line-height: 1.4;
+  max-width: 52ch; text-wrap: pretty;
+}
+
+/* ── 12c. Obawy — nazwane wprost, wysoko na stronie ────────────────────── */
+.obawy { padding: var(--sekcja-y) 0; background: var(--tlo-2); border-block: 1px solid var(--kreska); }
+/* ⛔ Dwie kolumny o różnej szerokości, nie trzy równe (DESIGN.md §4). */
+.obawy-lista {
+  display: grid; grid-template-columns: 1fr 1.1fr;
+  gap: var(--o-7) var(--o-8);
+}
+.obawa { border-top: 2px solid var(--akcent); padding-top: var(--o-4); }
+.obawa-pyt {
+  font-family: var(--f-naglowek); font-size: 1.125rem; font-weight: 600;
+  line-height: 1.3; margin-bottom: var(--o-3); text-wrap: pretty;
+}
+.obawa-odp { color: var(--tekst-2); font-size: var(--t-drobne); line-height: 1.55; }
+
+/* ── 13. Proces (oś) ───────────────────────────────────────────────────── */
+.proces { padding: var(--sekcja-y) 0; }
+.proces-uklad { display: grid; grid-template-columns: minmax(240px, 0.8fr) 1.2fr; gap: clamp(2rem, 1rem + 4vw, 5rem); }
+.proces-lepka { position: sticky; top: calc(var(--szczyt-h) + var(--o-7)); }
+.proces-licznik {
+  font-family: var(--f-naglowek); font-size: 2.75rem; font-weight: 700;
+  margin-top: var(--o-7); line-height: 1; color: var(--tekst);
+}
+.proces-lam { color: var(--tekst-3); font-weight: 400; }
+.proces-pasek {
+  height: 2px; background: var(--kreska); margin-top: var(--o-4); border-radius: 2px; overflow: hidden;
+}
+.proces-pasek > span {
+  display: block; height: 100%; width: var(--os-fill, 0%);
+  background: var(--akcent); border-radius: 2px;
+  transition: width 120ms linear;
+}
+.proces-nazwa { margin-top: var(--o-3); font-size: var(--t-drobne); color: var(--tekst-2); font-weight: 600; }
+
+.proces-os { list-style: none; padding: 0; margin: 0; position: relative; }
+.proces-os::before {
+  content: ''; position: absolute; left: 21px; top: 21px; bottom: 21px;
+  width: 1px; background: var(--kreska);
+}
+.proces-krok {
+  position: relative; display: grid; grid-template-columns: 42px 1fr;
+  gap: var(--o-5); align-items: start;
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+.proces-krok:last-child { padding-bottom: 0; }
+.proces-kolko {
+  position: relative; z-index: 1;
+  width: 42px; height: 42px; border-radius: var(--r-kolo);
+  background: var(--tlo); border: 1px solid var(--kreska-mocna);
+  display: grid; place-items: center;
+  font-family: var(--f-naglowek); font-size: var(--t-drobne); font-weight: 700;
+  color: var(--tekst-3);
+  transition: border-color var(--ruch-sred), color var(--ruch-sred),
+              transform var(--ruch-sred), background var(--ruch-sred);
+}
+/* ⚠️ Nieaktywny krok wyróżniamy KOLOREM, nie przezroczystością. Przy opacity .55
+   zmierzony kontrast akapitu spadał do 3,37:1, a podpisu „ile to trwa" do 2,49:1
+   (wymagane 4,5:1) - i dotyczyło to pięciu kroków z sześciu naraz. */
+.proces-tresc { opacity: 1; color: var(--tekst-2); transition: color var(--ruch-sred); padding-top: var(--o-2); }
+.proces-tresc p { color: var(--tekst-2); margin-top: var(--o-3); max-width: 52ch; }
+.proces-czas { font-size: var(--t-mikro); color: var(--tekst-3); margin-top: var(--o-3) !important; }
+
+.proces-krok.przebyty .proces-kolko { border-color: var(--akcent); color: var(--akcent); }
+.proces-krok.przebyty .proces-tresc { color: var(--tekst-2); }
+.proces-krok.aktywny .proces-kolko {
+  border-color: var(--akcent); background: var(--akcent); color: #fff;
+  transform: scale(1.08); box-shadow: 0 0 0 6px var(--akcent-jasny);
+}
+.proces-krok.aktywny .proces-tresc { color: var(--tekst); }
+
+/* ── 14. FAQ ───────────────────────────────────────────────────────────── */
+.faq, .faq-szeroki { padding: var(--sekcja-y) 0; }
+.faq-szeroki { background: var(--tlo-2); border-block: 1px solid var(--kreska); }
+.faq-lista { border-top: 1px solid var(--kreska); }
+.faq-poz { border-bottom: 1px solid var(--kreska); }
+.faq-poz summary {
+  cursor: pointer; list-style: none; padding: var(--o-5) var(--o-8) var(--o-5) 0;
+  font-family: var(--f-naglowek); font-size: var(--t-h3); font-weight: 600;
+  position: relative; transition: color var(--ruch-szybko);
+}
+.faq-poz summary::-webkit-details-marker { display: none; }
+.faq-poz summary:hover { color: var(--akcent); }
+.faq-poz summary::after {
+  content: ''; position: absolute; right: var(--o-2); top: 50%;
+  width: 13px; height: 13px; margin-top: -8px;
+  border-right: 2px solid var(--akcent); border-bottom: 2px solid var(--akcent);
+  transform: rotate(45deg); transition: transform var(--ruch-sred);
+}
+.faq-poz[open] summary::after { transform: rotate(-135deg); margin-top: -3px; }
+.faq-odp { overflow: hidden; height: 0; transition: height var(--ruch-sred); }
+.faq-poz[open] .faq-odp { height: auto; }
+.faq-odp > * { color: var(--tekst-2); max-width: var(--miara); }
+.faq-odp > *:first-child { padding-top: var(--o-1); }
+.faq-odp > *:last-child { padding-bottom: var(--o-6); }
+.faq-odp p + p { margin-top: var(--o-4); }
+.faq-odp ul, .faq-odp ol { margin: var(--o-4) 0; padding-left: var(--o-5); }
+.faq-odp li + li { margin-top: var(--o-2); }
+
+/* ── 15. Okruchy i nagłówki podstron ───────────────────────────────────── */
+.okruchy { padding: var(--o-5) 0 0; }
+.okruchy ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--o-2); font-size: var(--t-mikro); color: var(--tekst-3); }
+.okruchy li + li::before { content: '/'; margin-right: var(--o-2); color: var(--kreska-mocna); }
+.okruchy a { color: var(--tekst-3); text-decoration: none; }
+.okruchy a:hover { color: var(--akcent); }
+
+.naglowek-strony, .naglowek-artykulu { padding: var(--o-7) 0 var(--o-8); }
+.naglowek-strony h1, .naglowek-artykulu h1 { margin-bottom: var(--o-5); }
+.naglowek-akcje { display: flex; gap: var(--o-4); align-items: center; flex-wrap: wrap; margin-top: var(--o-7); }
+.meta-artykulu {
+  display: flex; gap: var(--o-3); flex-wrap: wrap;
+  font-size: var(--t-drobne); color: var(--tekst-3); margin-top: var(--o-5);
+}
+
+.pas-faktow { background: var(--tlo-2); border-block: 1px solid var(--kreska); padding: var(--o-6) 0; margin-bottom: var(--o-8); }
+.pas-faktow dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--o-5); margin: 0; }
+.fakt dt { font-size: var(--t-mikro); text-transform: uppercase; letter-spacing: .07em; color: var(--tekst-3); font-weight: 600; }
+.fakt dd { margin: var(--o-2) 0 0; font-family: var(--f-naglowek); font-size: 1.125rem; font-weight: 600; }
+
+/* ── 16. Proza (treść artykułów i podstron) ────────────────────────────── */
+.proza { max-width: var(--miara); }
+.proza > * + * { margin-top: var(--o-5); }
+.proza h2 {
+  margin-top: var(--o-10); padding-top: var(--o-6);
+  border-top: 1px solid var(--kreska); scroll-margin-top: calc(var(--szczyt-h) + 1.5rem);
+}
+.proza h3 { margin-top: var(--o-8); scroll-margin-top: calc(var(--szczyt-h) + 1.5rem); }
+.proza h2 + p, .proza h3 + p { margin-top: var(--o-4); }
+.proza p { text-wrap: pretty; }
+.proza ul, .proza ol { padding-left: var(--o-6); }
+.proza li + li { margin-top: var(--o-3); }
+.proza li::marker { color: var(--akcent); }
+.proza strong { font-weight: 650; color: var(--tekst); }
+.proza a { font-weight: 500; }
+
+.proza blockquote {
+  margin-left: 0; padding: var(--o-2) 0 var(--o-2) var(--o-6);
+  border-left: 3px solid var(--akcent);
+  font-family: var(--f-naglowek); font-size: 1.125rem; line-height: 1.5; color: var(--tekst);
+}
+.proza blockquote p + p { margin-top: var(--o-4); }
+
+.proza table {
+  width: 100%; border-collapse: collapse; font-size: var(--t-drobne);
+  display: block; overflow-x: auto;
+}
+.proza thead th {
+  text-align: left; font-weight: 650; padding: var(--o-3) var(--o-4);
+  border-bottom: 2px solid var(--kreska-mocna); white-space: nowrap;
+  background: var(--tlo-2);
+}
+.proza tbody td { padding: var(--o-3) var(--o-4); border-bottom: 1px solid var(--kreska); vertical-align: top; }
+.proza tbody tr:hover { background: var(--tlo-2); }
+
+.proza code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .9em;
+  background: var(--tlo-3); padding: .15em .4em; border-radius: var(--r-mala);
+}
+.proza hr { border: 0; border-top: 1px solid var(--kreska); margin: var(--o-9) 0; }
+
+.proza img { border-radius: var(--r-sred); margin-block: var(--o-6); }
+
+/* ramki informacyjne w treści (klasy nadawane w markdownie) */
+.proza .uwaga, .proza .wazne, .proza .wskazowka {
+  padding: var(--o-5) var(--o-6); border-radius: var(--r-sred);
+  border-left: 3px solid var(--akcent); background: var(--akcent-jasny);
+  font-size: var(--t-drobne);
+}
+.proza .uwaga { border-left-color: var(--uwaga); background: var(--uwaga-tlo); }
+.proza .uwaga > *:first-child, .proza .wazne > *:first-child, .proza .wskazowka > *:first-child { margin-top: 0; }
+
+/* ── 17. Układ artykułu: spis treści z boku ────────────────────────────── */
+.artykul-uklad {
+  display: grid; grid-template-columns: 250px minmax(0, 1fr);
+  gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: start;
+  padding-bottom: var(--o-10);
+}
+.spis-lepki { position: sticky; top: calc(var(--szczyt-h) + var(--o-6)); }
+.spis-tytul {
+  font-size: var(--t-mikro); text-transform: uppercase; letter-spacing: .08em;
+  color: var(--tekst-3); font-weight: 600; margin-bottom: var(--o-4);
+}
+.spis-lista, .spis-lista ol { list-style: none; padding: 0; margin: 0; }
+.spis-lista ol { padding-left: var(--o-4); margin-top: var(--o-2); }
+.spis-lista a {
+  display: block; padding: var(--o-2) 0 var(--o-2) var(--o-4);
+  font-size: var(--t-drobne); line-height: 1.4; color: var(--tekst-2);
+  text-decoration: none; border-left: 2px solid var(--kreska);
+  transition: color var(--ruch-szybko), border-color var(--ruch-szybko);
+}
+.spis-lista a:hover { color: var(--tekst); border-left-color: var(--kreska-mocna); }
+.spis-lista a.aktywny { color: var(--akcent); border-left-color: var(--akcent); font-weight: 600; }
+.spis-lista ol a { font-size: var(--t-mikro); }
+
+.spis-cta {
+  margin-top: var(--o-7); padding: var(--o-5);
+  background: var(--akcent-jasny); border-radius: var(--r-sred);
+}
+.spis-cta p { font-size: var(--t-drobne); color: var(--akcent-ciemny); margin-bottom: var(--o-4); line-height: 1.45; }
+
+/* ── 18. Źródła i autor ────────────────────────────────────────────────── */
+.zrodla {
+  margin-top: var(--o-10); padding: var(--o-6); background: var(--tlo-2);
+  border-radius: var(--r-sred); border: 1px solid var(--kreska); font-size: var(--t-drobne);
+}
+.zrodla h2 { border: 0; margin: 0 0 var(--o-4); padding: 0; font-size: var(--t-h3); }
+.zrodla ol { padding-left: var(--o-5); margin: 0; }
+.zrodla li { color: var(--tekst-2); }
+.zrodla li + li { margin-top: var(--o-3); }
+
+.autor-blok {
+  margin-top: var(--o-8); padding: var(--o-6);
+  border: 1px solid var(--kreska); border-radius: var(--r-duza); background: var(--plaszczyzna);
+}
+.autor-nad { font-size: var(--t-mikro); text-transform: uppercase; letter-spacing: .08em; color: var(--tekst-3); font-weight: 600; }
+.autor-imie { font-family: var(--f-naglowek); font-size: var(--t-h3); font-weight: 600; margin-top: var(--o-2); }
+.autor-bio { color: var(--tekst-2); font-size: var(--t-drobne); margin: var(--o-3) 0 var(--o-5); max-width: 56ch; }
+
+/* ── 19. Powiązane / pas CTA ───────────────────────────────────────────── */
+.powiazane { padding: var(--sekcja-y) 0; }
+.powiazane h2 { margin-bottom: var(--o-7); }
+
+/* ⛔ Bez litej płaszczyzny akcentu. DESIGN.md §4: „Akcent = kreska, przycisk, mała
+   etykieta. Nigdy tło sekcji". Zielone tło zajmowało 1440x238 px na KAŻDEJ z 26 stron,
+   czyli akcent przestawał być akcentem. Rolę wyróżnika przejmuje gruba kreska u góry. */
+.pas-cta { background: var(--tlo-2); border-top: 3px solid var(--akcent); border-bottom: 1px solid var(--kreska); padding: var(--o-9) 0; }
+.pas-cta-rzad { display: flex; align-items: center; justify-content: space-between; gap: var(--o-7); flex-wrap: wrap; }
+.pas-cta h2 { color: var(--tekst); margin-bottom: var(--o-3); }
+.pas-cta p { color: var(--tekst-2); max-width: 52ch; }
+.pas-cta-akcje { display: flex; gap: var(--o-3); flex-wrap: wrap; }
+
+/* ── 19a. Obraz wiodący pod nagłówkiem strony i artykułu ───────────────── */
+/* Stoi tam, bo JSON-LD deklaruje "image" - obraz ma reprezentować treść, więc musi na niej
+   być. Proporcje 16:9 zamiast 3:2, żeby nie spychał pierwszego akapitu poniżej ekranu. */
+.obraz-wiodacy { margin: var(--o-7) 0 0; overflow: hidden; background: var(--tlo-3); }
+.obraz-wiodacy img {
+  width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;
+}
+@media (max-width: 720px) {
+  .obraz-wiodacy { margin-top: var(--o-5); }
+  .obraz-wiodacy img { aspect-ratio: 3 / 2; }
+}
+
+/* ── 19b. Lista usług (strona-hub) ─────────────────────────────────────── */
+.uslugi-lista { padding-bottom: var(--o-10); }
+.usluga-poz {
+  display: grid; grid-template-columns: 4.5rem 15rem 1fr; gap: var(--o-5);
+  padding: var(--o-8) 0; border-top: 1px solid var(--kreska);
+}
+/* Miniatura obok pozycji - sam obraz, bez własnego linku. */
+.usluga-foto { display: block; overflow: hidden; background: var(--tlo-3); }
+.usluga-foto img {
+  width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block;
+  transition: transform var(--img-dur) var(--img-ease), filter var(--img-dur) var(--img-ease);
+}
+.usluga-poz:hover .usluga-foto img { transform: scale(var(--img-zoom)); filter: brightness(1.04); }
+/* Pozycja bez zdjęcia nie ma zostawiać dziury w siatce. */
+.usluga-poz:not(:has(.usluga-foto)) { grid-template-columns: 4.5rem 1fr; }
+.usluga-nr {
+  font-family: var(--f-naglowek); font-size: 1.75rem; font-weight: 700;
+  /* nie --kreska-mocna: zmierzone 1,83:1, poniżej progu nawet dla dużego tekstu */
+  color: var(--tekst-3); line-height: 1;
+}
+.usluga-tresc h2 { font-size: var(--t-h3); margin-bottom: var(--o-3); }
+.usluga-tresc h2 a { color: var(--tekst); text-decoration: none; }
+.usluga-tresc h2 a:hover { color: var(--akcent); }
+.usluga-tresc > p { color: var(--tekst-2); max-width: 62ch; }
+.usluga-fakty {
+  display: flex; flex-wrap: wrap; gap: var(--o-4) var(--o-8);
+  margin: var(--o-5) 0; padding: var(--o-4) 0;
+  border-block: 1px solid var(--kreska);
+}
+.usluga-fakty dt {
+  font-size: var(--t-mikro); text-transform: uppercase; letter-spacing: .07em;
+  color: var(--tekst-3); font-weight: 600;
+}
+.usluga-fakty dd { margin: var(--o-1) 0 0; font-size: var(--t-drobne); font-weight: 500; }
+
+/* ⚠️ Menu mobilne włącza się przy 900 px, nie 720 px.
+   Powód zmierzony: przy pięciu pozycjach menu plus przycisk „Bezpłatna konsultacja"
+   nagłówek zaczyna wychodzić poza kontener już przy 760 px. Reszta układu
+   (pasek dolny, formularz, stopka) przełącza się dalej przy 720 px. */
+@media (max-width: 900px) {
+  .korzysci-siatka { grid-template-columns: 1fr; }
+  .pomoce-siatka { grid-template-columns: 1fr 1fr; }
+  :root { --szczyt-h: 64px; }
+  .menu-przycisk { display: flex; }
+  .nawigacja {
+    position: fixed; inset: var(--szczyt-h) 0 auto; margin: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--tlo); border-bottom: 1px solid var(--kreska);
+    padding: var(--o-4) 6%; box-shadow: var(--cien-3);
+    transform: translateY(-8px); opacity: 0; visibility: hidden;
+    transition: opacity var(--ruch-sred), transform var(--ruch-sred), visibility var(--ruch-sred);
+    max-height: calc(100dvh - var(--szczyt-h)); overflow-y: auto;
+  }
+  body.menu-otwarte .nawigacja { transform: none; opacity: 1; visibility: visible; }
+  body.menu-otwarte { overflow: hidden; }
+  .nawigacja > ul { flex-direction: column; gap: 0; }
+  .nawigacja > ul > li { border-bottom: 1px solid var(--kreska); }
+  /* ⚠️ :not(.btn) - TO SAMO co przy kolorze (DESIGN.md §5b.3). Bez tego „.nawigacja a"
+     (0,1,1) bije „.btn" (0,1,0) i przycisk CTA w rozwiniętym menu przestawał
+     wyglądać jak przycisk: dostawał display:block i cudze marginesy. */
+  .nawigacja a:not(.btn) { display: block; padding: var(--o-4) 0; font-size: var(--t-baza); }
+  .nawigacja a:not(.btn)[aria-current="page"]::after { display: none; }
+  .podmenu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none;
+             border: 0; padding: 0 0 var(--o-3) var(--o-4); background: transparent; margin: 0; }
+  .szczyt-cta { margin: var(--o-5) 0; }
+  body.menu-otwarte .menu-przycisk span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.menu-otwarte .menu-przycisk span:nth-child(2) { opacity: 0; }
+  body.menu-otwarte .menu-przycisk span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Bez JavaScriptu nie ma czym otworzyć menu - wtedy nawigacja zostaje zwykłą
+     listą pod nagłówkiem, a hamburger znika. Inaczej na telefonie bez JS
+     strona nie miałaby ŻADNEJ nawigacji. */
+  html:not(.js) .menu-przycisk { display: none; }
+  html:not(.js) .nawigacja {
+    position: static; opacity: 1; visibility: visible; transform: none;
+    box-shadow: none; max-height: none; padding: var(--o-3) 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .usluga-poz, .usluga-poz:not(:has(.usluga-foto)) { grid-template-columns: 4.5rem 1fr; }
+  .usluga-foto { grid-column: 1 / -1; order: -1; }
+}
+
+@media (max-width: 720px) {
+  .usluga-poz, .usluga-poz:not(:has(.usluga-foto)) { grid-template-columns: 1fr; gap: var(--o-3); }
+  .usluga-nr { font-size: 1.125rem; }
+  .usluga-fakty { flex-direction: column; gap: var(--o-3); }
+}
+
+/* ── 20. Klastry na liście bloga ───────────────────────────────────────── */
+.lista-bloga .klaster { padding-bottom: var(--o-10); }
+.klaster-glowa { margin-bottom: var(--o-6); padding-bottom: var(--o-4); border-bottom: 1px solid var(--kreska); }
+.klaster-glowa p { color: var(--tekst-2); margin-top: var(--o-3); max-width: 60ch; }
+
+/* ── 21. Formularz ─────────────────────────────────────────────────────── */
+.kontakt-uklad {
+  display: grid; grid-template-columns: 1.35fr 0.65fr;
+  gap: clamp(2rem, 1rem + 3vw, 3.5rem); align-items: start; padding-bottom: var(--o-10);
+}
+.kontakt-form {
+  background: var(--plaszczyzna); border: 1px solid var(--kreska);
+  border-radius: var(--r-duza); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  box-shadow: var(--cien-2);
+}
+.form-siatka { display: grid; grid-template-columns: 1fr 1fr; gap: var(--o-5); }
+.pole-pelne { grid-column: 1 / -1; }
+.pole label { display: block; font-size: var(--t-drobne); font-weight: 600; margin-bottom: var(--o-2); }
+.pole input, .pole textarea, .pole select {
+  width: 100%; padding: var(--o-3) var(--o-4);
+  border: 1px solid var(--kreska-mocna); border-radius: var(--r-sred);
+  background: var(--tlo); font-size: var(--t-baza);
+  transition: border-color var(--ruch-szybko), box-shadow var(--ruch-szybko), background var(--ruch-szybko);
+}
+.pole textarea { resize: vertical; min-height: 8rem; line-height: 1.55; }
+.pole input:focus, .pole textarea:focus, .pole select:focus {
+  outline: 0; border-color: var(--akcent); background: var(--plaszczyzna);
+  box-shadow: 0 0 0 3px var(--akcent-jasny);
+}
+.pole input::placeholder, .pole textarea::placeholder { color: var(--tekst-3); }
+.pole-blad { font-size: var(--t-mikro); color: var(--blad); margin-top: var(--o-2); min-height: 0; }
+.pole.ma-blad input, .pole.ma-blad textarea { border-color: var(--blad); }
+.form-blad { font-size: var(--t-drobne); color: var(--blad); margin-top: var(--o-3); }
+.form-nota { font-size: var(--t-mikro); color: var(--tekst-3); margin-top: var(--o-5); line-height: 1.5; }
+.pulapka { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.kontakt-karta {
+  background: var(--plaszczyzna); border: 1px solid var(--kreska);
+  border-radius: var(--r-duza); padding: var(--o-6);
+}
+.kontakt-karta + .kontakt-karta { margin-top: var(--o-5); }
+.kontakt-karta h2 { font-size: var(--t-h3); margin-bottom: var(--o-4); }
+.kontakt-karta-cicha { background: var(--tlo-2); }
+.kontakt-tel {
+  font-family: var(--f-naglowek); font-size: 1.5rem; font-weight: 700;
+  color: var(--akcent); text-decoration: none; display: block; margin-bottom: var(--o-2);
+}
+.lista-ptaszki { list-style: none; padding: 0; margin: var(--o-4) 0; font-size: var(--t-drobne); }
+.lista-ptaszki li { position: relative; padding-left: var(--o-6); color: var(--tekst-2); }
+.lista-ptaszki li + li { margin-top: var(--o-3); }
+.lista-ptaszki li::before {
+  content: ''; position: absolute; left: 0; top: .45em;
+  width: 11px; height: 6px; border-left: 2px solid var(--akcent); border-bottom: 2px solid var(--akcent);
+  transform: rotate(-45deg);
+}
+
+/* ── 22. Checklista interaktywna ───────────────────────────────────────── */
+.checklista-blok {
+  background: var(--plaszczyzna); border: 1px solid var(--kreska);
+  border-radius: var(--r-duza); padding: var(--o-6); margin-block: var(--o-7);
+}
+.checklista-glowa { display: flex; justify-content: space-between; align-items: baseline; gap: var(--o-4); flex-wrap: wrap; }
+.checklista-licznik { font-size: var(--t-drobne); color: var(--akcent); font-weight: 600; }
+.checklista-pasek { height: 4px; background: var(--tlo-3); border-radius: 2px; margin: var(--o-4) 0 var(--o-5); overflow: hidden; }
+.checklista-pasek::after { content: ''; display: block; height: 100%; width: var(--postep, 0%); background: var(--akcent); transition: width var(--ruch-sred); }
+.checklista { list-style: none; padding: 0; margin: 0; }
+.checklista li { border-top: 1px solid var(--kreska); }
+.checklista label { display: flex; gap: var(--o-4); align-items: flex-start; padding: var(--o-4) 0; cursor: pointer; font-size: var(--t-drobne); line-height: 1.5; }
+.checklista input { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--akcent); }
+.checklista label > span { display: block; }
+.checklista label b { display: block; font-weight: 600; color: var(--tekst); }
+.checklista label em { display: block; font-style: normal; color: var(--tekst-2); margin-top: var(--o-1); }
+.checklista label i {
+  display: block; font-style: normal; font-size: var(--t-mikro); color: var(--tekst-3);
+  margin-top: var(--o-2); padding-left: var(--o-3); border-left: 2px solid var(--kreska);
+}
+.checklista input:checked + span b { color: var(--tekst-3); text-decoration: line-through; text-decoration-color: var(--kreska-mocna); }
+.checklista input:checked + span em, .checklista input:checked + span i { opacity: .55; }
+.check-reset {
+  margin-top: var(--o-5); font-size: var(--t-mikro); color: var(--tekst-3);
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+.check-reset:hover { color: var(--akcent); }
+.check-info {
+  display: flex; align-items: center; gap: var(--o-4); flex-wrap: wrap;
+  margin-top: var(--o-5); font-size: var(--t-drobne); color: var(--tekst-3);
+}
+.check-po { margin: var(--o-9) 0 var(--o-10); max-width: none; }
+.check-podstawa { font-family: var(--f-tekst); }
+
+@media print {
+  .check-info, .check-reset, .checklista-pasek, .checklista-licznik { display: none !important; }
+  .checklista-blok { break-inside: avoid; border: 1px solid #999; }
+  .checklista input { -webkit-appearance: none; appearance: none; border: 1.5px solid #333; width: 14px; height: 14px; }
+}
+
+/* ── 23. Stopka ────────────────────────────────────────────────────────── */
+.stopka { background: var(--tlo-2); border-top: 1px solid var(--kreska); padding-top: var(--o-9); margin-top: 0; }
+.stopka-siatka { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: var(--o-7); padding-bottom: var(--o-8); }
+.stopka-marka p { color: var(--tekst-2); font-size: var(--t-drobne); margin-top: var(--o-4); max-width: 34ch; }
+/* ⛔ Bez text-transform: uppercase - DESIGN.md §4 zabrania nagłówków w całości wersalikami,
+   a to były jedyne trzy w całym serwisie (na każdej z 26 stron). */
+.stopka-kol h3 { font-size: var(--t-drobne); font-family: var(--f-tekst); font-weight: 700; letter-spacing: .04em; color: var(--tekst-3); margin-bottom: var(--o-4); }
+.stopka-kol ul { list-style: none; padding: 0; margin: 0; }
+.stopka-kol li + li { margin-top: var(--o-3); }
+.stopka-kol a { color: var(--tekst-2); text-decoration: none; font-size: var(--t-drobne); }
+.stopka-kol a:hover { color: var(--akcent); }
+.stopka-dol {
+  display: flex; justify-content: space-between; gap: var(--o-4); flex-wrap: wrap;
+  padding: var(--o-5) 0; border-top: 1px solid var(--kreska);
+}
+.stopka-linki { display: flex; gap: var(--o-3); }
+.stopka-linki a { color: var(--tekst-3); }
+.podpis a { color: var(--tekst-3); }
+
+/* ── 24. Responsywność ─────────────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .artykul-uklad { grid-template-columns: 210px minmax(0, 1fr); }
+  .stopka-siatka { grid-template-columns: 1.4fr 1fr 1fr; }
+  .stopka-kol:last-child { grid-column: 2 / -1; }
+}
+
+@media (max-width: 900px) {
+  .hero-rzad { grid-template-columns: 1fr; }
+  .hero-obraz { order: -1; }
+  .hero-plakietka { left: auto; right: var(--o-5); bottom: calc(-1 * var(--o-5)); }
+  .proces-uklad { grid-template-columns: 1fr; }
+  .proces-lepka { position: static; }
+  .proces-licznik { display: none; }
+  .proces-pasek { display: none; }
+  .proces-nazwa { display: none; }
+  .kontakt-uklad { grid-template-columns: 1fr; }
+  .artykul-uklad { grid-template-columns: 1fr; }
+  .spis { order: -1; }
+  .spis-lepki { position: static; padding: var(--o-5); background: var(--tlo-2); border-radius: var(--r-duza); border: 1px solid var(--kreska); }
+  /* 5 haseł na 3 kolumnach dawało 3 + 2, czyli sierotę i pustą komórkę po prawej,
+     z pionową kreską akcentu wiszącą w powietrzu. Siatka sześciopolowa pozwala
+     drugiemu rzędowi rozłożyć się na dwie równe połowy - bez dziury. */
+  .pasek-hasel dl { grid-template-columns: repeat(6, 1fr); gap: var(--o-5) 0; }
+  .hp-poz:nth-child(-n+3) { grid-column: span 2; }
+  .hp-poz:nth-child(n+4)  { grid-column: span 3; }
+  .hp-poz:nth-child(3n+1) { border-left: 0; }
+  .hp-poz:nth-child(4)    { border-left: 0; }
+}
+
+@media (max-width: 720px) {
+
+  .mit-para { grid-template-columns: 1fr; gap: var(--o-4); }
+  .korzysci-siatka { grid-template-columns: 1fr; gap: var(--o-8); }
+  .porownanie-para { grid-template-columns: 1fr; gap: var(--o-5); }
+  .skrot-kroki, .pomoce-siatka { grid-template-columns: 1fr; }
+
+  /* Dopiero tutaj pałeczkę przejmuje przyklejony pasek z telefonem (.pas-dolny),
+     więc dopiero tutaj CTA ze spisu treści przestaje być potrzebne. Wcześniej znikało
+     przy 900 px i w przedziale 721-900 px (iPad w pionie) długi artykuł nie miał
+     ani jednego wezwania do kontaktu aż do 85% swojej długości. */
+  .spis-cta { display: none; }
+
+  /* 2 kolumny: 2 + 2 + 1. Ostatnie hasło na całą szerokość, żeby nie zostawiać dziury. */
+  .pasek-hasel dl { grid-template-columns: 1fr 1fr; }
+  .hp-poz:nth-child(-n+3), .hp-poz:nth-child(n+4) { grid-column: auto; }
+  .hp-poz:last-child { grid-column: 1 / -1; }
+  .hp-poz:nth-child(odd) { border-left: 0; }
+  .hp-poz:nth-child(even) { border-left: 1px solid var(--akcent); }
+  .hp-poz { border-left: 0; border-top: 1px solid var(--akcent); padding-top: var(--o-4); }
+  .hp-poz:nth-child(-n+2) { border-top: 0; padding-top: 0; }
+
+  .form-siatka { grid-template-columns: 1fr; }
+  .stopka-siatka { grid-template-columns: 1fr 1fr; }
+  .stopka-marka { grid-column: 1 / -1; }
+  .stopka-kol:last-child { grid-column: auto; }
+  .hero-plakietka { position: static; margin-top: var(--o-4); max-width: none; }
+  .pas-cta-rzad { flex-direction: column; align-items: flex-start; }
+  .btn { width: auto; }
+  .hero-akcje .btn, .pas-cta-akcje .btn { flex: 1 1 auto; min-width: 180px; }
+}
+
+@media (max-width: 460px) {
+  .pasek-hasel dl { grid-template-columns: 1fr; }
+  .hp-poz { border-top: 1px solid var(--akcent); padding-top: var(--o-4); text-align: left; }
+  .hp-poz:first-child { border-top: 0; padding-top: 0; }
+  .karta { padding: var(--o-5); }
+}
+
+/* ── 24b. Pasek szybkiego kontaktu (tylko telefon) ─────────────────────── */
+.pas-dolny { display: none; }
+
+@media (max-width: 720px) {
+  .pas-dolny {
+    display: grid; grid-template-columns: 1.35fr 1fr;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+    border-top: 1px solid var(--kreska-mocna);
+    background: color-mix(in srgb, var(--tlo) 96%, transparent);
+    backdrop-filter: blur(10px);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .pas-dolny > * {
+    display: flex; align-items: center; justify-content: center; gap: var(--o-2);
+    padding: 0.9375rem var(--o-3); font-size: var(--t-drobne); font-weight: 600;
+    text-decoration: none; min-height: 52px; text-align: center;
+  }
+  .pd-tel { background: var(--akcent); color: #fff; }
+  .pd-tel:hover, .pd-tel:active { color: #fff; }
+  .pd-mail { color: var(--tekst); border-left: 1px solid var(--kreska-mocna); }
+  /* ⚠️ Zapas MUSI liczyć safe-area tak samo jak pasek. Na iPhonie z paskiem gestu pasek
+     jest o 34 px wyższy niż jego min-height, więc sztywne 56px chowało koniec stopki pod nim. */
+  body { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
+  body.menu-otwarte .pas-dolny { display: none; }
+}
+
+/* ── 25. Druk ──────────────────────────────────────────────────────────── */
+@media print {
+  .szczyt, .pas-cta, .stopka, .spis, .powiazane, .menu-przycisk, .pas-dolny { display: none !important; }
+  body { background: #fff; font-size: 11pt; }
+  .artykul-uklad { grid-template-columns: 1fr; }
+  .proza { max-width: none; }
+  a::after { content: ' (' attr(href) ')'; font-size: 9pt; color: #555; }
+}
+
+/* ── 26. Narzędzia na liście bazy wiedzy ───────────────────────────────── */
+.narzedzia { padding-bottom: var(--o-10); }
+.karty-narzedzia { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.karta-narzedzie { background: var(--akcent-jasny); border-color: color-mix(in srgb, var(--akcent) 22%, var(--kreska)); }
+.karta-narzedzie h3 { color: var(--akcent-ciemny); }
+
+/* ── 27. Formularz: oznaczenia pól ─────────────────────────────────────── */
+.pole-wymog, .pole-opcja {
+  font-weight: 400; font-size: var(--t-mikro); letter-spacing: .02em; margin-left: var(--o-2);
+}
+.pole-wymog { color: var(--akcent); }
+.pole-opcja { color: var(--tekst-3); }
+.pole-podpowiedz { font-size: var(--t-mikro); color: var(--tekst-3); margin-top: var(--o-2); }
+
+/* ── 28. Wezwanie na końcu strony usługi ───────────────────────────────── */
+.krok-cta {
+  margin: var(--o-9) 0 var(--o-8);
+  padding: var(--o-7) var(--o-7) var(--o-8);
+  background: var(--akcent-jasny);
+  border-left: 3px solid var(--akcent);
+}
+.krok-cta-tytul {
+  font-family: var(--f-naglowek); font-size: var(--t-h3); font-weight: 600;
+  color: var(--akcent-ciemny); margin-bottom: var(--o-3);
+}
+.krok-cta-opis { color: var(--tekst-2); max-width: 58ch; margin-bottom: var(--o-6); }
+.krok-cta-akcje { display: flex; gap: var(--o-3); flex-wrap: wrap; }
+
+.ostrzezenie-robocze {
+  background: #FFF0B3; color: #6B4E00; border: 1px solid #C89A00;
+  padding: var(--o-4); margin-bottom: var(--o-5); font-size: var(--t-drobne);
+}
+
+/* ── 29. Telefon w przyklejonym nagłówku ───────────────────────────────────
+   W usługach doradczych telefon jest kanałem numer jeden. Przycisk prowadzący
+   do formularza nie zastępuje numeru — człowiek, który chce zadzwonić, ma go
+   mieć pod ręką na każdej podstronie, nie dopiero w stopce. */
+.szczyt-tel {
+  display: inline-flex; align-items: center; gap: var(--o-2);
+  font-size: var(--t-drobne); font-weight: 600; color: var(--tekst);
+  text-decoration: none; white-space: nowrap; flex: none;
+  transition: color var(--ruch-szybko);
+}
+.szczyt-tel:hover { color: var(--akcent); }
+.szczyt-tel svg { color: var(--akcent); }
+
+@media (max-width: 1100px) {
+  .szczyt-tel span { display: none; }   /* przy ciasnocie zostaje sama słuchawka */
+  .szczyt-tel { padding: var(--o-2); }
+}
+@media (max-width: 900px) {
+  .szczyt-tel { display: none; }        /* na telefonie jest już pasek dolny */
+}
